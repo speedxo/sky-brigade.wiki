@@ -1,16 +1,15 @@
-# The EffectStack
 I want a semi automated system that can manage a ordered list of shaders, but managing a shader and subsequent multiple frame buffers with multiple textures per buffer would be really tedious, so my idea it to have an effect class to encapsulate a single fragment shader method with an optional uniform buffer, this will serve the function of a unified data block for every stage in the effect stack.
 
-### The Effect
+### What is an [`Effect`](https://github.com/speedxo/sky-brigade/blob/9c40d4b3bae040519ea3a6e5d04d51259cb51cd4/SkyBrigade.Engine/Rendering/Effects/Effect.cs)
 Each effect should hold a reference to a [`UniformBufferObject`](https://github.com/speedxo/sky-brigade/blob/9c40d4b3bae040519ea3a6e5d04d51259cb51cd4/SkyBrigade.Engine/OpenGL/UniformBufferObject.cs), as well as the source code of the single fragment method; The method should be of type vec4 and have a parameter taking in a reference type (struct) called ShaderData what will provide the according samplers for each layer of the engines underlying deferred renderer, as well as the summed fragment output of each previous stage. 
 > We should remember that since we are targeting OpenGL4.1 we cannot use bindings to access uniform buffers in our shaders.
 
-## The EffectStack
+## The `EffectStack`
 This will contain a linked list, as well as serve the function compiling the final shader that will be executed, as well as error handling and automatic code generation, this will simply be done with basic string interpolation as I do not want to overcomplicate the system. 
 
-Let us begin.
-------------------
-The Effect class needs to be able to store the shader source, as well as being able to return the shader's uniform block name, and nothing more. This class is for data structure, and not much more.
+**Let us begin.**
+
+The [`Effect`](https://github.com/speedxo/sky-brigade/blob/9c40d4b3bae040519ea3a6e5d04d51259cb51cd4/SkyBrigade.Engine/Rendering/Effects/Effect.cs) class needs to be able to store the shader source, as well as being able to return the shader's uniform block name, and nothing more. This class is for data structure, and not much more.
 ```C#
 public class Effect
 {
