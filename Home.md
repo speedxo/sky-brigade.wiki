@@ -1,8 +1,7 @@
-Welcome to the sky-brigade wiki!
-
+# Welcome
 This will serve as the documentation for the game engine and subsequent game so anyone sane can familiarise themselves with the logic and problem solving of someone who isn’t, expressed through 'code'.
 
-# Prologue
+### Pretext
 Writing a game and writing a game _engine_ are two very distinct, very unique sets of challenges, and in my opinion, the best way to make better games, is to have a more involved in depth understanding of what a game engine has to do, as well as the true processes going behind every method.
 
 # The Actual Prologue
@@ -20,6 +19,7 @@ But how are these complex systems aggregated? Within game engines, the two de ju
 
 <img src="https://github.com/speedxo/sky-brigade/blob/b13be18865bf2555e4030f1d91ef306688d3f5e6/VrekLang/_fb6e50d2-77c5-41cf-adae-f096c8e92b8c.jpeg" alt="you dont wanna know" width="400" />
 <img src="https://github.com/speedxo/sky-brigade/blob/b13be18865bf2555e4030f1d91ef306688d3f5e6/VrekLang/_a28116a6-de2d-4b0d-b930-0de726c2410f.jpeg" alt="you dont wanna know" width="400" />
+
 Comparing an ECS to a MVC system is a little unfair, but I tried to factor in an MVC system after reading how MVCs are finding use as good architectures for realtime interactive graphical medical equipment, which in essence are written worryingly similarly to games; however this will all become clear once we break down what makes an MVC so special.
 
 ### Model-View-Controller
@@ -63,7 +63,7 @@ public class GameManager : Scene
     ...
 }
 ```
->Note I am not using C#'s brilliant `init` access modifier as the objects we need to instantiate our engine are not ready at construction, which is done using lazy singleton initialisation.
+>Note I am not using C#'s brilliant `init` access modifier as the objects we need to instantiate our engine are not ready at construction, which is done using dynamic `Lazy<T>` singleton initialisation.
 
 ## Lets break down each system in the 'GameManager'
 
