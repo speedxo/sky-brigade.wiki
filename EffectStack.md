@@ -1,5 +1,9 @@
 I want a semi automated system that can manage a ordered list of shaders, but managing a shader and subsequent multiple frame buffers with multiple textures per buffer would be really tedious, so my idea it to have an effect class to encapsulate a single fragment shader method with an optional uniform buffer, this will serve the function of a unified data block for every stage in the effect stack.
 
+***
+> I want to emphasis the code here is what is needed for a minimal functionality test of the system to get a feel for how everything works and can be improved, everything here is subject to change, presumably over the next week as this is high priority.
+***
+
 ### What is an [`Effect`](https://github.com/speedxo/sky-brigade/blob/9c40d4b3bae040519ea3a6e5d04d51259cb51cd4/SkyBrigade.Engine/Rendering/Effects/Effect.cs)
 Each effect should hold a reference to a [`UniformBufferObject`](https://github.com/speedxo/sky-brigade/blob/9c40d4b3bae040519ea3a6e5d04d51259cb51cd4/SkyBrigade.Engine/OpenGL/UniformBufferObject.cs), as well as the source code of the single fragment method; The method should be of type vec4 and have a parameter taking in a reference type (struct) called ShaderData what will provide the according samplers for each layer of the engines underlying deferred renderer, as well as the summed fragment output of each previous stage. 
 > We should remember that since we are targeting OpenGL4.1 we cannot use bindings to access uniform buffers in our shaders.
