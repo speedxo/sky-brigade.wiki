@@ -31,8 +31,8 @@ I started targeting OpenGL 3.3 core (because of my childish obsession with MacOS
 ### Actual implementation
 Horizon's current sprite batch implementation batches sprites by texture and only updates their vertex data when a sprite is added or remove from the sprite batches scope, on a per frame basis a shader storage buffer is updated with the model transformation matrices and frame offsets (for animated sprites), and with this I am able to render 2500 cats at around 70FPS and 1000 cats at 180FPS.
 
-![1000 cats at 150FPS](image.png)
-![2500 cats at 70FPS](image-1.png)
+![1000 cats at 150FPS](https://github.com/speedxo/sky-brigade/blob/907b019de4a33f262ad5c930ed14b5d6d7440d4f/image.png)
+![2500 cats at 70FPS](https://github.com/speedxo/sky-brigade/blob/907b019de4a33f262ad5c930ed14b5d6d7440d4f/image-1.png)
 
 However, be it my lazyness or some other force guiding me towards optimization, I need to do better! My first instinct is something I've only seen on paper, and thats the AZDO (approaching zero driver overhead) technique called persistent buffering, it allows one to map a region of memory once and keep the pointer, and the driver will handle when the data is uploaded, this is in contrast to my current technique in which I have a struct array which I populate with sprite rendering data (model transforms and frame offsets), I then check if the buffer size has changed (ie. a sprite was added or removed) and then either glBufferData or glBufferSubData, however there is a compounded overhead between aggregaring the sprite data and then copying it all over to the GPU, so I look forward to trying it out, let's see how this all works, and lets see some actual code!
 
@@ -104,10 +104,10 @@ private unsafe void AggregateSpriteData(in ReadOnlySpan<Sprite> sprites)
 As you can see it's really not that hard (specifically because i've ommited the syncing code, but thats because _i haven't written it yet_) however I am yet to implement buffer mapping natively into my BufferObject class, so for now I'm using a seperate implementation. Lets look at the improvement:
 
 ## 1000 Cats @ 200+ FPS  
-![1000 cats at 210FPS](image-3.png)
+![1000 cats at 210FPS](https://github.com/speedxo/sky-brigade/blob/907b019de4a33f262ad5c930ed14b5d6d7440d4f/image-3.png)
 ## 2500 Cats @ 90+ FPS
-![2500 cats at 90FPS](image-4.png)
+![2500 cats at 90FPS](https://github.com/speedxo/sky-brigade/blob/907b019de4a33f262ad5c930ed14b5d6d7440d4f/image-4.png)
 ## 4000 Cats at ~60 FPS
-![4000 cats at 60FPS](image-2.png)
+![4000 cats at 60FPS](https://github.com/speedxo/sky-brigade/blob/907b019de4a33f262ad5c930ed14b5d6d7440d4f/image-2.png)
 
 For now, this will suffice.
