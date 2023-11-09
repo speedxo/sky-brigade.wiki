@@ -14,10 +14,3 @@ While a lot of the game engine's existing systems can be reused, e.g. the input 
 4. A Tile Map Renderer to efficiently render the tiles, as well as updating them.
 5. A 2D Game World class to actually encapsulate the 2D array of tiles, as well as allowing for interaction with other game systems.
 6. A 2D Character Controller to allow for 2D movement within world space.
-
-## So let's get into it!
-Overall this seems like a really fun system to implement, with its own unique challenges, however just before I jump into the code, I think we should design the sprite architecture:
-
-```C#
-
-```
